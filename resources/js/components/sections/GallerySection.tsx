@@ -94,7 +94,7 @@ const GallerySection = ({ certificates: initialCertificates }: GallerySectionPro
                       </button>
                     </div>
                   </div>
-                  <div className="p-8 relative z-30 bg-white dark:bg-gradient-to-b dark:from-transparent dark:to-[#0a0a0a]">
+                  <div className="p-8 relative z-30 bg-white dark:bg-transparent dark:bg-gradient-to-b dark:from-transparent dark:to-[#0a0a0a]">
                     <div className="mb-3 text-primary text-xs font-semibold tracking-wide uppercase">{getLocalized(cert.issuer)}</div>
                     <h3 className="font-bold text-xl mb-2 text-gray-900 dark:text-white line-clamp-2 tracking-tight group-hover:text-primary transition-colors">{getLocalized(cert.title)}</h3>
                     <p className="text-gray-500 text-sm">{cert.date_issued}</p>
