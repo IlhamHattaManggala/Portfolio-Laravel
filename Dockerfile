@@ -93,6 +93,9 @@ COPY --from=composer-builder --chown=www-data:www-data /app/vendor /var/www/html
 # Copy built frontend assets from node-builder
 COPY --from=node-builder --chown=www-data:www-data /app/public/build /var/www/html/public/build
 
+# Copy Inertia SSR bundle from node-builder
+COPY --from=node-builder --chown=www-data:www-data /app/bootstrap/ssr /var/www/html/bootstrap/ssr
+
 # Copy Nginx & Supervisord configuration files
 COPY docker/nginx.conf /etc/nginx/http.d/default.conf
 COPY docker/supervisord.conf /etc/supervisor/conf.d/supervisord.conf
