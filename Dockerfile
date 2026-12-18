@@ -9,7 +9,7 @@ COPY resources ./resources
 COPY public ./public
 
 ENV WAYFINDER_DISABLE=true
-RUN npm ci && npm run build
+RUN npm ci && npm run build:ssr
 
 # ==========================================
 # STAGE 2: Composer Dependency Builder

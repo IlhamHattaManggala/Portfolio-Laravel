@@ -13,6 +13,8 @@ services:
       - "8000:80"
     env_file:
       - .env
+    environment:
+      - INERTIA_SSR_URL=http://portfolio-ssr:13714
     volumes:
       - portfolio-storage:/var/www/html/storage
     networks:
@@ -43,11 +45,28 @@ services:
     command: ["php", "artisan", "queue:work", "--tries=3", "--timeout=90", "--sleep=3"]
     env_file:
       - .env
+    environment:
+      - INERTIA_SSR_URL=http://portfolio-ssr:13714
     volumes:
       - portfolio-storage:/var/www/html/storage
     networks:
       - database
     stop_grace_period: 30s
+
+  # ==========================================
+  # ⚡ Portfolio Inertia SSR Server
+  # ==========================================
+  portfolio-ssr:
+    image: portfolio:latest
+    container_name: portfolio-ssr
+    restart: unless-stopped
+    command: ["php", "artisan", "inertia:start-ssr"]
+    env_file:
+      - .env
+    networks:
+      - proxy
+      - database
+    stop_grace_period: 15s
 
 networks:
   proxy:

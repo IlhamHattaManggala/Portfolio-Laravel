@@ -1,8 +1,8 @@
-import React from 'react';
+import React, { useMemo, useState } from 'react';
 import { Head, Link } from '@inertiajs/react';
 import ReactMarkdown from "react-markdown";
 import remarkGfm from "remark-gfm";
-import { Calendar, Eye, ArrowLeft, Clock } from "lucide-react";
+import { Calendar, Eye, ArrowLeft, ArrowRight, Clock, Share2, Check, List } from "lucide-react";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import Image from "@/components/Image";
@@ -11,10 +11,22 @@ import { useTranslation } from "react-i18next";
 
 interface BlogShowProps {
     blog: TArticle;
+    relatedBlogs?: TArticle[];
+    prevBlog?: Pick<TArticle, 'id' | 'title' | 'slug'> | null;
+    nextBlog?: Pick<TArticle, 'id' | 'title' | 'slug'> | null;
 }
 
-export default function Show({ blog }: BlogShowProps) {
+function slugifyHeading(text: string): string {
+    return text
+        .toLowerCase()
+        .replace(/[^\w\s-]/g, '')
+        .trim()
+        .replace(/\s+/g, '-');
+}
+
+export default function Show({ blog, relatedBlogs = [], prevBlog = null, nextBlog = null }: BlogShowProps) {
     const { t, i18n } = useTranslation();
+    const [copied, setCopied] = useState(false);
 
     const getLocalized = (field: any) => {
         if (typeof field === 'object' && field !== null && !Array.isArray(field)) {
@@ -32,69 +44,41 @@ export default function Show({ blog }: BlogShowProps) {
     const wordCount = contentLocalized ? contentLocalized.split(/\s+/).length : 0;
     const readingTime = Math.ceil(wordCount / wordsPerMinute);
 
-    const siteUrl = typeof window !== 'undefined' ? window.location.origin : 'https://ilhamhatta.my.id';
-    const canonicalUrl = typeof window !== 'undefined' ? window.location.href : `https://ilhamhatta.my.id/blog/${blog.slug}`;
-    
-    // Parse localized excerpt or generate fallback from content
-    const excerptLocalized = getLocalized(blog.excerpt) || 
-        (contentLocalized ? `${contentLocalized.substring(0, 160).replace(/[#*`_]/g, '')}...` : '');
-    
-    // Parse featured image url
-    const shareImageUrl = blog.featured_image ? `${blog.featured_image}` : `${siteUrl}/images/profile.webp`;
+    const canonicalUrl = typeof window !== 'undefined'
+        ? window.location.href
+        : `https://ilhamhattamanggala.my.id/blog/${blog.slug}`;
+
+    const headings = useMemo(() => {
+        if (!contentLocalized) return [];
+        const lines = contentLocalized.split('\n');
+        const items: { level: number; text: string; id: string }[] = [];
+        for (const line of lines) {
+            const match = line.match(/^(#{2,3})\s+(.+)$/);
+            if (match) {
+                const text = match[2].replace(/[*_`]/g, '').trim();
+                items.push({
+                    level: match[1].length,
+                    text,
+                    id: slugifyHeading(text),
+                });
+            }
+        }
+        return items;
+    }, [contentLocalized]);
+
+    const handleCopyLink = async () => {
+        try {
+            await navigator.clipboard.writeText(canonicalUrl);
+            setCopied(true);
+            setTimeout(() => setCopied(false), 2000);
+        } catch {
+            // Ignore clipboard errors
+        }
+    };
 
     return (
         <div className="flex flex-col min-h-screen bg-slate-50 dark:bg-[#0a0a0a] text-slate-900 dark:text-white">
-            <Head title={`${titleLocalized} | Blog Ilham Hatta Manggala`}>
-                <meta name="description" content={excerptLocalized} />
-                <meta name="keywords" content={`${titleLocalized.split(' ').join(', ')}, Tech Article, Coding, Tutorial, Ilham Hatta Manggala`} />
-                <meta name="author" content="Ilham Hatta Manggala" />
-                <meta name="robots" content="index, follow" />
-                <link rel="canonical" href={canonicalUrl} />
-
-                {/* Open Graph / Facebook / LinkedIn */}
-                <meta property="og:type" content="article" />
-                <meta property="og:url" content={canonicalUrl} />
-                <meta property="og:title" content={`${titleLocalized} | Blog Ilham Hatta Manggala`} />
-                <meta property="og:description" content={excerptLocalized} />
-                <meta property="og:image" content={shareImageUrl} />
-                {blog.published_at && (
-                    <meta property="article:published_time" content={new Date(blog.published_at).toISOString()} />
-                )}
-                <meta property="article:author" content="Ilham Hatta Manggala" />
-
-                {/* Twitter Card */}
-                <meta name="twitter:card" content="summary_large_image" />
-                <meta name="twitter:url" content={canonicalUrl} />
-                <meta name="twitter:title" content={`${titleLocalized} | Blog Ilham Hatta Manggala`} />
-                <meta name="twitter:description" content={excerptLocalized} />
-                <meta name="twitter:image" content={shareImageUrl} />
-
-                {/* JSON-LD BlogPosting Schema */}
-                <script
-                    type="application/ld+json"
-                    dangerouslySetInnerHTML={{
-                        __html: JSON.stringify({
-                            "@context": "https://schema.org",
-                            "@type": "BlogPosting",
-                            "headline": titleLocalized,
-                            "description": excerptLocalized,
-                            "image": shareImageUrl,
-                            "url": canonicalUrl,
-                            "datePublished": blog.published_at ? new Date(blog.published_at).toISOString() : undefined,
-                            "dateModified": blog.updated_at ? new Date(blog.updated_at).toISOString() : undefined,
-                            "author": {
-                                "@type": "Person",
-                                "name": "Ilham Hatta Manggala",
-                                "url": "https://ilhamhattamanggala.my.id"
-                            },
-                            "publisher": {
-                                "@type": "Person",
-                                "name": "Ilham Hatta Manggala"
-                            }
-                        })
-                    }}
-                />
-            </Head>
+            <Head title={`${titleLocalized} | Blog Ilham Hatta Manggala`} />
             <Navbar />
 
             <main className="flex-grow pt-32 pb-24">
@@ -142,14 +126,39 @@ export default function Show({ blog }: BlogShowProps) {
                         </div>
                     )}
 
+                    {/* Table of Contents */}
+                    {headings.length >= 2 && (
+                        <nav aria-label="Table of contents" className="mb-10 p-5 rounded-2xl bg-slate-100 dark:bg-white/5 border border-black/10 dark:border-white/10">
+                            <div className="flex items-center gap-2 font-semibold text-sm uppercase tracking-wider text-slate-700 dark:text-gray-300 mb-3">
+                                <List size={16} className="text-primary" />
+                                <span>Daftar Isi</span>
+                            </div>
+                            <ul className="space-y-1.5 text-sm">
+                                {headings.map((h, idx) => (
+                                    <li key={`${h.id}-${idx}`} className={h.level === 3 ? 'pl-4' : ''}>
+                                        <a href={`#${h.id}`} className="text-slate-600 dark:text-gray-400 hover:text-primary transition-colors">
+                                            {h.text}
+                                        </a>
+                                    </li>
+                                ))}
+                            </ul>
+                        </nav>
+                    )}
+
                     {/* Content */}
                     <div className="max-w-none text-slate-700 dark:text-gray-300">
                         <ReactMarkdown 
                             remarkPlugins={[remarkGfm]}
                             components={{
                                 h1: ({ ...props }) => <h1 className="text-3xl md:text-4xl font-extrabold text-slate-900 dark:text-white mt-10 mb-6 border-b border-black/10 dark:border-white/10 pb-3 leading-tight tracking-tight" {...props} />,
-                                h2: ({ ...props }) => <h2 className="text-2xl md:text-3xl font-bold text-slate-900 dark:text-white mt-8 mb-4 leading-tight tracking-tight flex items-center gap-3 border-l-4 border-primary pl-4" {...props} />,
-                                h3: ({ ...props }) => <h3 className="text-xl md:text-2xl font-bold text-slate-900 dark:text-white mt-6 mb-3 leading-tight" {...props} />,
+                                h2: ({ children, ...props }) => {
+                                    const id = slugifyHeading(String(children ?? ''));
+                                    return <h2 id={id} className="scroll-mt-28 text-2xl md:text-3xl font-bold text-slate-900 dark:text-white mt-8 mb-4 leading-tight tracking-tight flex items-center gap-3 border-l-4 border-primary pl-4" {...props}>{children}</h2>;
+                                },
+                                h3: ({ children, ...props }) => {
+                                    const id = slugifyHeading(String(children ?? ''));
+                                    return <h3 id={id} className="scroll-mt-28 text-xl md:text-2xl font-bold text-slate-900 dark:text-white mt-6 mb-3 leading-tight" {...props}>{children}</h3>;
+                                },
                                 p: ({ ...props }) => <p className="text-slate-700 dark:text-gray-300 leading-relaxed text-base md:text-lg mb-6 text-justify" {...props} />,
                                 ul: ({ ...props }) => <ul className="list-disc list-inside text-slate-700 dark:text-gray-300 mb-6 pl-4 space-y-2.5" {...props} />,
                                 ol: ({ ...props }) => <ol className="list-decimal list-inside text-slate-700 dark:text-gray-300 mb-6 pl-4 space-y-2.5" {...props} />,
@@ -165,6 +174,99 @@ export default function Show({ blog }: BlogShowProps) {
                             {contentLocalized || ''}
                         </ReactMarkdown>
                     </div>
+
+                    {/* Share Article */}
+                    <div className="mt-12 pt-8 border-t border-black/10 dark:border-white/10 flex flex-wrap items-center justify-between gap-4">
+                        <div className="flex items-center gap-2 text-sm font-medium text-slate-700 dark:text-gray-300">
+                            <Share2 size={18} className="text-primary" />
+                            <span>Bagikan artikel ini:</span>
+                        </div>
+                        <div className="flex flex-wrap items-center gap-2">
+                            <a
+                                href={`https://wa.me/?text=${encodeURIComponent(`${titleLocalized} - ${canonicalUrl}`)}`}
+                                target="_blank"
+                                rel="noopener noreferrer"
+                                className="px-3.5 py-1.5 rounded-lg text-xs font-medium bg-slate-200/70 dark:bg-white/10 hover:bg-primary hover:text-white transition-colors"
+                            >
+                                WhatsApp
+                            </a>
+                            <a
+                                href={`https://www.linkedin.com/sharing/share-offsite/?url=${encodeURIComponent(canonicalUrl)}`}
+                                target="_blank"
+                                rel="noopener noreferrer"
+                                className="px-3.5 py-1.5 rounded-lg text-xs font-medium bg-slate-200/70 dark:bg-white/10 hover:bg-primary hover:text-white transition-colors"
+                            >
+                                LinkedIn
+                            </a>
+                            <a
+                                href={`https://twitter.com/intent/tweet?text=${encodeURIComponent(titleLocalized)}&url=${encodeURIComponent(canonicalUrl)}`}
+                                target="_blank"
+                                rel="noopener noreferrer"
+                                className="px-3.5 py-1.5 rounded-lg text-xs font-medium bg-slate-200/70 dark:bg-white/10 hover:bg-primary hover:text-white transition-colors"
+                            >
+                                X / Twitter
+                            </a>
+                            <button
+                                type="button"
+                                onClick={handleCopyLink}
+                                className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-lg text-xs font-medium bg-slate-200/70 dark:bg-white/10 hover:bg-primary hover:text-white transition-colors cursor-pointer"
+                            >
+                                {copied ? <Check size={14} /> : null}
+                                {copied ? 'Tersalin' : 'Salin Link'}
+                            </button>
+                        </div>
+                    </div>
+
+                    {/* Previous / Next Navigation */}
+                    {(prevBlog || nextBlog) && (
+                        <nav aria-label="Article navigation" className="mt-10 grid grid-cols-1 sm:grid-cols-2 gap-4">
+                            {prevBlog ? (
+                                <Link
+                                    href={`/blog/${prevBlog.slug}`}
+                                    className="p-4 rounded-2xl border border-black/10 dark:border-white/10 hover:border-primary/50 transition-colors"
+                                >
+                                    <span className="text-xs text-slate-500 dark:text-gray-400 flex items-center gap-1 mb-1">
+                                        <ArrowLeft size={14} /> Artikel Sebelumnya
+                                    </span>
+                                    <span className="font-semibold text-sm line-clamp-1">{getLocalized(prevBlog.title)}</span>
+                                </Link>
+                            ) : <div />}
+                            {nextBlog ? (
+                                <Link
+                                    href={`/blog/${nextBlog.slug}`}
+                                    className="p-4 rounded-2xl border border-black/10 dark:border-white/10 hover:border-primary/50 transition-colors text-right"
+                                >
+                                    <span className="text-xs text-slate-500 dark:text-gray-400 inline-flex items-center gap-1 mb-1">
+                                        Artikel Berikutnya <ArrowRight size={14} />
+                                    </span>
+                                    <span className="block font-semibold text-sm line-clamp-1">{getLocalized(nextBlog.title)}</span>
+                                </Link>
+                            ) : <div />}
+                        </nav>
+                    )}
+
+                    {/* Related Posts */}
+                    {relatedBlogs.length > 0 && (
+                        <section className="mt-14 pt-10 border-t border-black/10 dark:border-white/10">
+                            <h2 className="text-xl font-bold mb-6">Artikel Terkait</h2>
+                            <div className="grid grid-cols-1 md:grid-cols-3 gap-5">
+                                {relatedBlogs.map((item) => (
+                                    <Link
+                                        key={item.id}
+                                        href={`/blog/${item.slug}`}
+                                        className="group p-4 rounded-2xl border border-black/10 dark:border-white/10 hover:border-primary/50 transition-colors bg-white dark:bg-white/[0.02]"
+                                    >
+                                        <h3 className="font-semibold text-base mb-2 group-hover:text-primary transition-colors line-clamp-2">
+                                            {getLocalized(item.title)}
+                                        </h3>
+                                        <p className="text-xs text-slate-600 dark:text-gray-400 line-clamp-2">
+                                            {getLocalized(item.excerpt)}
+                                        </p>
+                                    </Link>
+                                ))}
+                            </div>
+                        </section>
+                    )}
                 </article>
             </main>
 

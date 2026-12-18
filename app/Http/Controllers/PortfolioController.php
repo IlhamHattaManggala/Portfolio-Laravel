@@ -278,7 +278,9 @@ class PortfolioController extends Controller
             });
         }
 
-        $defaultOg = Setting::where('key', 'og_image')->first()?->value;
+        $defaultOg = Cache::remember('site_seo_og_image', 3600, function () {
+            return Setting::where('key', 'og_image')->first()?->value;
+        });
         $seo = [
             'title' => 'Blog & Artikel Teknologi | Ilham Hatta Manggala',
             'description' => 'Kumpulan artikel teknologi, pemrograman web dan mobile, tutorial coding, tips software engineering, serta wawasan tech terupdate dari Ilham Hatta Manggala.',
@@ -287,6 +289,7 @@ class PortfolioController extends Controller
             'image' => $defaultOg ? url($defaultOg) : asset('images/profile.webp'),
             'url' => route('blog.index'),
             'type' => 'website',
+            'robots' => $request->filled('search') ? 'noindex, follow' : 'index, follow',
         ];
 
         return Inertia::render('Blog/Index', [
@@ -297,6 +300,8 @@ class PortfolioController extends Controller
 
     public function showBlog(Blog $blog)
     {
+        abort_unless($blog->is_published, 404);
+
         $blog->increment('views');
 
         $title = is_array($blog->title) ? ($blog->title['id'] ?? $blog->title['en'] ?? reset($blog->title)) : $blog->title;
@@ -328,6 +333,12 @@ class PortfolioController extends Controller
                     'url' => url('/'),
                 ],
                 'datePublished' => $blog->published_at?->toIso8601String(),
+                'dateModified' => $blog->updated_at?->toIso8601String(),
+                'publisher' => [
+                    '@type' => 'Person',
+                    'name' => 'Ilham Hatta Manggala',
+                    'url' => url('/'),
+                ],
                 'mainEntityOfPage' => [
                     '@type' => 'WebPage',
                     '@id' => $canonicalUrl,
@@ -335,8 +346,27 @@ class PortfolioController extends Controller
             ],
         ];
 
+        $relatedBlogs = Blog::where('is_published', true)
+            ->where('id', '!=', $blog->id)
+            ->orderBy('published_at', 'desc')
+            ->limit(3)
+            ->get(['id', 'title', 'slug', 'excerpt', 'featured_image', 'published_at']);
+
+        $prevBlog = Blog::where('is_published', true)
+            ->where('published_at', '<', $blog->published_at ?? $blog->created_at)
+            ->orderBy('published_at', 'desc')
+            ->first(['id', 'title', 'slug']);
+
+        $nextBlog = Blog::where('is_published', true)
+            ->where('published_at', '>', $blog->published_at ?? $blog->created_at)
+            ->orderBy('published_at', 'asc')
+            ->first(['id', 'title', 'slug']);
+
         return Inertia::render('Blog/Show', [
             'blog' => $blog,
+            'relatedBlogs' => $relatedBlogs,
+            'prevBlog' => $prevBlog,
+            'nextBlog' => $nextBlog,
         ])->withViewData(['seo' => $seo]);
     }
 
@@ -535,15 +565,17 @@ class PortfolioController extends Controller
 
     public function sitemap()
     {
-        $blogs = Blog::where('is_published', true)->orderBy('published_at', 'desc')->get();
-        $projects = Project::all();
-        $packages = Cache::get('all_public_packages', []);
-        
-        $content = view('sitemap', [
-            'blogs' => $blogs,
-            'projects' => $projects,
-            'packages' => $packages,
-        ]);
+        $content = Cache::remember('sitemap_xml', 3600, function () {
+            $blogs = Blog::where('is_published', true)->orderBy('published_at', 'desc')->get();
+            $projects = Project::all();
+            $packages = Cache::get('all_public_packages', []);
+
+            return view('sitemap', [
+                'blogs' => $blogs,
+                'projects' => $projects,
+                'packages' => $packages,
+            ])->render();
+        });
 
         return response($content, 200)
             ->header('Content-Type', 'text/xml');

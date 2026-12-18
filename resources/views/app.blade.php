@@ -77,11 +77,11 @@
         @endphp
 
         <!-- Primary Meta Tags -->
-        <meta name="description" content="{{ $seoDesc }}">
-        <meta name="keywords" content="{{ $seoKeywords }}">
-        <meta name="author" content="{{ $seoAuthor }}">
-        <meta name="robots" content="index, follow">
-        <link rel="canonical" href="{{ $seoUrl }}">
+        <meta name="description" content="{{ $seoDesc }}" head-key="description">
+        <meta name="keywords" content="{{ $seoKeywords }}" head-key="keywords">
+        <meta name="author" content="{{ $seoAuthor }}" head-key="author">
+        <meta name="robots" content="{{ $seo['robots'] ?? 'index, follow' }}" head-key="robots">
+        <link rel="canonical" href="{{ $seoUrl }}" head-key="canonical">
 
         <!-- Open Graph / Facebook / WhatsApp -->
         <meta property="og:type" content="{{ $seoType }}">
