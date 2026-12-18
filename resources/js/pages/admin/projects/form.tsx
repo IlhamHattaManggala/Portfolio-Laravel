@@ -1,10 +1,10 @@
-import React, { useState } from 'react';
 import { Head, useForm } from '@inertiajs/react';
+import React, { useState } from 'react';
 import AdminFormLayout from "@/components/admin/AdminFormLayout";
 import ImageUpload from "@/components/admin/ImageUpload";
-import { TProject } from "@/types";
-import projectRoutes from '@/routes/admin/projects';
 import { toUrl } from '@/lib/utils';
+import projectRoutes from '@/routes/admin/projects';
+import type { TProject } from "@/types";
 
 interface FormProps {
     project?: TProject;
@@ -27,6 +27,7 @@ export default function ProjectForm({ project }: FormProps) {
 
     const handleSubmit = (e: React.FormEvent) => {
         e.preventDefault();
+
         if (isEditing) {
             put(toUrl(projectRoutes.update(project.id!)));
         } else {

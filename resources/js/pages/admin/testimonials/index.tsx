@@ -1,5 +1,5 @@
-import React, { useState, useMemo } from 'react';
 import { Head, router } from '@inertiajs/react';
+import { motion, AnimatePresence } from "framer-motion";
 import { 
   Trash2, 
   Search,
@@ -13,10 +13,10 @@ import {
   X,
   Save
 } from "lucide-react";
-import { motion, AnimatePresence } from "framer-motion";
-import AppLayout from '@/layouts/app-layout';
+import React, { useState, useMemo } from 'react';
 import ConfirmationModal from "@/components/admin/ConfirmationModal";
 import { Checkbox } from '@/components/ui/checkbox';
+import AppLayout from '@/layouts/app-layout';
 import { cn, toUrl } from '@/lib/utils';
 import testimonialRoutes from '@/routes/admin/testimonials';
 
@@ -78,6 +78,7 @@ export default function Index({ testimonials }: IndexProps) {
     if (typeof field === 'object' && field !== null && !Array.isArray(field)) {
       return field['id'] || field['en'] || '';
     }
+
     return field || '';
   };
 
@@ -125,7 +126,10 @@ export default function Index({ testimonials }: IndexProps) {
 
   const handleEditSubmit = (e: React.FormEvent) => {
       e.preventDefault();
-      if (!editingItem) return;
+
+      if (!editingItem) {
+return;
+}
 
       router.put(toUrl(testimonialRoutes.update(editingItem.id)), formData, {
           onSuccess: () => {
@@ -145,7 +149,10 @@ export default function Index({ testimonials }: IndexProps) {
         },
       });
     } else {
-      if (!itemToDelete) return;
+      if (!itemToDelete) {
+return;
+}
+
       router.delete(toUrl(testimonialRoutes.destroy(itemToDelete)), {
           onSuccess: () => {
               setIsDeleteModalOpen(false);
@@ -222,6 +229,7 @@ export default function Index({ testimonials }: IndexProps) {
           <AnimatePresence mode="popLayout">
             {filteredItems.map((item) => {
               const isSelected = selectedIds.includes(item.id!);
+
               return (
                 <motion.div 
                   key={item.id} 

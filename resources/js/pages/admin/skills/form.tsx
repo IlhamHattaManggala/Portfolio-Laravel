@@ -1,10 +1,10 @@
-import React from 'react';
 import { Head, useForm } from '@inertiajs/react';
+import React from 'react';
 import AdminFormLayout from "@/components/admin/AdminFormLayout";
 import ImageUpload from "@/components/admin/ImageUpload";
-import { TTechnology } from "@/types";
-import skillRoutes from '@/routes/admin/skills';
 import { toUrl } from '@/lib/utils';
+import skillRoutes from '@/routes/admin/skills';
+import type { TTechnology } from "@/types";
 
 interface FormProps {
     skill?: TTechnology;
@@ -20,6 +20,7 @@ export default function SkillForm({ skill }: FormProps) {
 
     const handleSubmit = (e: React.FormEvent) => {
         e.preventDefault();
+
         if (isEditing) {
             put(toUrl(skillRoutes.update(skill.id!)));
         } else {

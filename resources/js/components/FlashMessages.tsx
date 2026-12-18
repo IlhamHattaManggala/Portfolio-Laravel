@@ -1,5 +1,5 @@
-import React, { useEffect } from 'react';
 import { usePage } from '@inertiajs/react';
+import { useEffect } from 'react';
 import { toast } from 'sonner';
 
 export default function FlashMessages() {

@@ -1,9 +1,9 @@
-import { motion } from "framer-motion";
-import Image from "@/components/Image";
 import { Link } from "@inertiajs/react";
-import { TArticle } from "@/types";
+import { motion } from "framer-motion";
 import { ArrowRight, BookOpen, Clock, Eye } from "lucide-react";
 import { useTranslation } from "react-i18next";
+import Image from "@/components/Image";
+import type { TArticle } from "@/types";
 
 
 interface BlogSectionProps {
@@ -17,8 +17,10 @@ const BlogSection = ({ blogs: initialBlogs }: BlogSectionProps) => {
   const getLocalized = (field: any) => {
     if (typeof field === 'object' && field !== null && !Array.isArray(field)) {
       const currentLang = i18n.language?.startsWith('id') ? 'id' : 'en';
+
       return field[currentLang] || field['id'] || '';
     }
+
     return field || '';
   };
   

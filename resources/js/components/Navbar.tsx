@@ -1,16 +1,16 @@
-import { toUrl } from '@/lib/utils';
-import { useState, useEffect } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { Menu, X, Download, Sun, Moon } from "lucide-react";
-import Image from "@/components/Image";
+import { useState, useEffect } from "react";
 import { useTranslation } from "react-i18next";
-import { useAppearance } from '@/hooks/use-appearance';
+import Image from "@/components/Image";
 import {
   DropdownMenu,
   DropdownMenuContent,
   DropdownMenuItem,
   DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu";
+import { useAppearance } from '@/hooks/use-appearance';
+import { toUrl } from '@/lib/utils';
 
 interface NavbarProps {
   resumePath?: string;
@@ -38,6 +38,7 @@ const Navbar = ({ resumePath = "#", onOpenResume }: NavbarProps) => {
       setScrolled(window.scrollY > 50);
     };
     window.addEventListener("scroll", handleScroll);
+
     return () => window.removeEventListener("scroll", handleScroll);
   }, []);
 

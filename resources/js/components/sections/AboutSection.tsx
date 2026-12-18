@@ -1,10 +1,10 @@
 
 import { motion } from "framer-motion";
-import Image from "@/components/Image";
-import { TTechnology, TProject } from "@/types";
-
 import { Code2, Globe, Sparkles, Layers } from "lucide-react";
 import { useTranslation } from "react-i18next";
+import Image from "@/components/Image";
+import type { TTechnology, TProject } from "@/types";
+
 
 interface AboutSectionProps {
   technologies: TTechnology[];

@@ -1,5 +1,5 @@
-import React, { useState, useMemo, useEffect } from 'react';
 import { Head, Link, router } from '@inertiajs/react';
+import { motion, AnimatePresence } from "framer-motion";
 import { 
   Plus, 
   Pencil, 
@@ -9,16 +9,16 @@ import {
   Calendar,
   Building2
 } from "lucide-react";
-import { motion, AnimatePresence } from "framer-motion";
-import AppLayout from '@/layouts/app-layout';
+import React, { useState, useEffect } from 'react';
 import ConfirmationModal from "@/components/admin/ConfirmationModal";
 import Image from "@/components/Image";
-import { TCertificate } from "@/types";
-import certificateRoutes from '@/routes/admin/certificates';
-import { toUrl, cn } from '@/lib/utils';
-import { Checkbox } from '@/components/ui/checkbox';
-import { PaginatedData } from '@/types';
 import Pagination from '@/components/Pagination';
+import { Checkbox } from '@/components/ui/checkbox';
+import AppLayout from '@/layouts/app-layout';
+import { toUrl, cn } from '@/lib/utils';
+import certificateRoutes from '@/routes/admin/certificates';
+import type { PaginatedData } from '@/types';
+import type { TCertificate } from "@/types";
 
 const containerVariants = {
   hidden: { opacity: 0 },
@@ -62,12 +62,16 @@ export default function Index({ certificates, filters }: IndexProps) {
     if (typeof field === 'object' && field !== null && !Array.isArray(field)) {
       return field['id'] || field['en'] || '';
     }
+
     return field || '';
   };
 
   useEffect(() => {
+     
     if (isFirstRender) {
+        // eslint-disable-next-line react-hooks/set-state-in-effect
         setIsFirstRender(false);
+
         return;
     }
 
@@ -106,7 +110,10 @@ export default function Index({ certificates, filters }: IndexProps) {
         },
       });
     } else {
-      if (!certificateToDelete) return;
+      if (!certificateToDelete) {
+return;
+}
+
       router.delete(toUrl(certificateRoutes.destroy(certificateToDelete)), {
           onSuccess: () => {
               setIsDeleteModalOpen(false);
@@ -192,6 +199,7 @@ export default function Index({ certificates, filters }: IndexProps) {
           <AnimatePresence mode="popLayout">
             {certificates.data.map((cert) => {
               const isSelected = selectedIds.includes(cert.id!);
+
               return (
                 <motion.div 
                   key={cert.id} 

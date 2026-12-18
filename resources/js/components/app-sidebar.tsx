@@ -1,4 +1,4 @@
-import { Link, usePage } from '@inertiajs/react';
+import { Link } from '@inertiajs/react';
 import { 
     LayoutGrid, 
     Briefcase, 
@@ -9,7 +9,6 @@ import {
     MessageSquare, 
     Settings,
     Home,
-    LogOut,
     Quote
 } from 'lucide-react';
 import AppLogo from '@/components/app-logo';
@@ -25,10 +24,10 @@ import {
     SidebarMenuButton,
     SidebarMenuItem,
 } from '@/components/ui/sidebar';
-import type { NavItem } from '@/types';
-import admin, { dashboard } from '@/routes/admin';
-import { home } from '@/routes';
 import { toUrl } from '@/lib/utils';
+import { home } from '@/routes';
+import admin, { dashboard } from '@/routes/admin';
+import type { NavItem } from '@/types';
 
 const { projects, blogs, experience, certificates, skills, messages, testimonials, settings } = admin;
 

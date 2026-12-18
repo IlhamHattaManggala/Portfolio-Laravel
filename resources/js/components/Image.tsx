@@ -10,7 +10,6 @@ const Image: React.FC<ImageProps> = ({
     alt, 
     className, 
     fill, 
-    sizes, 
     loading = "lazy", 
     decoding = "async", 
     ...props 

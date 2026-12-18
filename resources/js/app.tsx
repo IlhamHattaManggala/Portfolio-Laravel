@@ -11,8 +11,14 @@ const appName = import.meta.env.VITE_APP_NAME || 'Laravel';
 
 createInertiaApp({
     title: (title) => {
-        if (!title) return appName;
-        if (title.includes(appName)) return title;
+        if (!title) {
+return appName;
+}
+
+        if (title.includes(appName)) {
+return title;
+}
+
         return `${title} - ${appName}`;
     },
     layout: (name) => {

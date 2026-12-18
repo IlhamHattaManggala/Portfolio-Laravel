@@ -1,13 +1,13 @@
-import React, { useMemo, useState } from 'react';
 import { Head, Link } from '@inertiajs/react';
+import { Calendar, Eye, ArrowLeft, ArrowRight, Clock, Share2, Check, List } from "lucide-react";
+import React, { useMemo, useState } from 'react';
+import { useTranslation } from "react-i18next";
 import ReactMarkdown from "react-markdown";
 import remarkGfm from "remark-gfm";
-import { Calendar, Eye, ArrowLeft, ArrowRight, Clock, Share2, Check, List } from "lucide-react";
-import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import Image from "@/components/Image";
-import { TArticle } from "@/types";
-import { useTranslation } from "react-i18next";
+import Navbar from "@/components/Navbar";
+import type { TArticle } from "@/types";
 
 interface BlogShowProps {
     blog: TArticle;
@@ -31,8 +31,10 @@ export default function Show({ blog, relatedBlogs = [], prevBlog = null, nextBlo
     const getLocalized = (field: any) => {
         if (typeof field === 'object' && field !== null && !Array.isArray(field)) {
             const currentLang = i18n.language?.startsWith('id') ? 'id' : 'en';
+
             return field[currentLang] || field['id'] || '';
         }
+
         return field || '';
     };
 
@@ -49,11 +51,16 @@ export default function Show({ blog, relatedBlogs = [], prevBlog = null, nextBlo
         : `https://ilhamhattamanggala.my.id/blog/${blog.slug}`;
 
     const headings = useMemo(() => {
-        if (!contentLocalized) return [];
+        if (!contentLocalized) {
+return [];
+}
+
         const lines = contentLocalized.split('\n');
         const items: { level: number; text: string; id: string }[] = [];
+
         for (const line of lines) {
             const match = line.match(/^(#{2,3})\s+(.+)$/);
+
             if (match) {
                 const text = match[2].replace(/[*_`]/g, '').trim();
                 items.push({
@@ -63,6 +70,7 @@ export default function Show({ blog, relatedBlogs = [], prevBlog = null, nextBlo
                 });
             }
         }
+
         return items;
     }, [contentLocalized]);
 
@@ -153,10 +161,12 @@ export default function Show({ blog, relatedBlogs = [], prevBlog = null, nextBlo
                                 h1: ({ ...props }) => <h1 className="text-3xl md:text-4xl font-extrabold text-slate-900 dark:text-white mt-10 mb-6 border-b border-black/10 dark:border-white/10 pb-3 leading-tight tracking-tight" {...props} />,
                                 h2: ({ children, ...props }) => {
                                     const id = slugifyHeading(String(children ?? ''));
+
                                     return <h2 id={id} className="scroll-mt-28 text-2xl md:text-3xl font-bold text-slate-900 dark:text-white mt-8 mb-4 leading-tight tracking-tight flex items-center gap-3 border-l-4 border-primary pl-4" {...props}>{children}</h2>;
                                 },
                                 h3: ({ children, ...props }) => {
                                     const id = slugifyHeading(String(children ?? ''));
+
                                     return <h3 id={id} className="scroll-mt-28 text-xl md:text-2xl font-bold text-slate-900 dark:text-white mt-6 mb-3 leading-tight" {...props}>{children}</h3>;
                                 },
                                 p: ({ ...props }) => <p className="text-slate-700 dark:text-gray-300 leading-relaxed text-base md:text-lg mb-6 text-justify" {...props} />,

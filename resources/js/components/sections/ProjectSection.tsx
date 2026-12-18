@@ -1,11 +1,11 @@
 
-import { useState, useMemo } from "react";
 import { motion, AnimatePresence } from "framer-motion";
-import ProjectCard from "../ProjectCard";
-import Pagination from "../Pagination";
-import { TProject } from "@/types";
 import { LayoutGrid } from "lucide-react";
+import { useState, useMemo } from "react";
 import { useTranslation } from "react-i18next";
+import type { TProject } from "@/types";
+import Pagination from "../Pagination";
+import ProjectCard from "../ProjectCard";
 
 interface ProjectSectionProps {
   projects: TProject[];
@@ -20,8 +20,10 @@ const ProjectSection = ({ projects: initialProjects }: ProjectSectionProps) => {
   const getLocalized = (field: any) => {
     if (typeof field === 'object' && field !== null) {
       const currentLang = i18n.language?.startsWith('id') ? 'id' : 'en';
+
       return field[currentLang] || field['id'] || '';
     }
+
     return field || '';
   };
 

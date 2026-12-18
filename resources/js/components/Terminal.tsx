@@ -1,6 +1,6 @@
 
-import React, { useState, useEffect } from "react";
 import { motion } from "framer-motion";
+import React, { useState, useEffect } from "react";
 
 const Terminal = () => {
   const [text, setText] = useState("");
@@ -33,6 +33,7 @@ const profile = {
             isDeleting = true;
             type();
           }, 5000); // Wait 5 seconds before resetting
+
           return;
         }
       } else {
@@ -42,6 +43,7 @@ const profile = {
         currentIndex = 0;
         isDeleting = false;
         timeoutId = setTimeout(type, 1000); // Wait 1 second before restarting
+
         return;
       }
 
@@ -58,19 +60,35 @@ const profile = {
 
   const renderHighlightedCode = (code: string) => {
     const lines = code.split('\n');
+
     return lines.map((line, i) => (
       <div key={i} className="min-h-[1.5rem] flex items-center whitespace-pre font-mono">
 
         {line.split(/(\s+|[{}()[\],;.:=<>!+\-*/&|])|(".*?")|('.*?')|(\/\/.*)/).map((part, j) => {
-          if (!part) return null;
-          if (part.startsWith('"') || part.startsWith("'")) return <span key={j} className="text-emerald-600 dark:text-[#98c379]">{part}</span>;
-          if (part.startsWith('//')) return <span key={j} className="text-slate-400 dark:text-[#5c6370] italic">{part}</span>;
-          if (['const', 'function', 'return', 'let', 'var', 'if', 'else', 'for', 'while', 'map'].includes(part)) 
-            return <span key={j} className="text-purple-600 dark:text-[#c678dd]">{part}</span>;
-          if (['profile', 'exploreExpertise'].includes(part))
-            return <span key={j} className="text-blue-600 dark:text-[#61afef]">{part}</span>;
-          if (['name', 'role', 'skills', 'passions', 'status'].includes(part))
-            return <span key={j} className="text-rose-600 dark:text-[#e06c75]">{part}</span>;
+          if (!part) {
+return null;
+}
+
+          if (part.startsWith('"') || part.startsWith("'")) {
+return <span key={j} className="text-emerald-600 dark:text-[#98c379]">{part}</span>;
+}
+
+          if (part.startsWith('//')) {
+return <span key={j} className="text-slate-400 dark:text-[#5c6370] italic">{part}</span>;
+}
+
+          if (['const', 'function', 'return', 'let', 'var', 'if', 'else', 'for', 'while', 'map'].includes(part)) {
+return <span key={j} className="text-purple-600 dark:text-[#c678dd]">{part}</span>;
+}
+
+          if (['profile', 'exploreExpertise'].includes(part)) {
+return <span key={j} className="text-blue-600 dark:text-[#61afef]">{part}</span>;
+}
+
+          if (['name', 'role', 'skills', 'passions', 'status'].includes(part)) {
+return <span key={j} className="text-rose-600 dark:text-[#e06c75]">{part}</span>;
+}
+
           return <span key={j} className="text-slate-800 dark:text-gray-200">{part}</span>;
         })}
         {i === lines.length - 1 && (

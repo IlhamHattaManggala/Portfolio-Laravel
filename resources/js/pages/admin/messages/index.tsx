@@ -1,5 +1,5 @@
-import React, { useState, useMemo } from 'react';
 import { Head, router } from '@inertiajs/react';
+import { motion, AnimatePresence } from "framer-motion";
 import { 
   Trash2, 
   Search,
@@ -9,10 +9,10 @@ import {
   Clock,
   ExternalLink
 } from "lucide-react";
-import { motion, AnimatePresence } from "framer-motion";
-import AppLayout from '@/layouts/app-layout';
+import React, { useState, useMemo } from 'react';
 import ConfirmationModal from "@/components/admin/ConfirmationModal";
 import { Checkbox } from '@/components/ui/checkbox';
+import AppLayout from '@/layouts/app-layout';
 import { cn, toUrl } from '@/lib/utils';
 import messageRoutes from '@/routes/admin/messages';
 
@@ -90,7 +90,10 @@ export default function Index({ messages }: IndexProps) {
         },
       });
     } else {
-      if (!messageToDelete) return;
+      if (!messageToDelete) {
+return;
+}
+
       router.delete(toUrl(messageRoutes.destroy(messageToDelete)), {
           onSuccess: () => {
               setIsDeleteModalOpen(false);
@@ -167,6 +170,7 @@ export default function Index({ messages }: IndexProps) {
           <AnimatePresence mode="popLayout">
             {filteredMessages.map((msg) => {
               const isSelected = selectedIds.includes(msg.id!);
+
               return (
                 <motion.div 
                   key={msg.id} 

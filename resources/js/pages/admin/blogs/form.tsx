@@ -1,10 +1,10 @@
-import React, { useState } from 'react';
 import { Head, useForm } from '@inertiajs/react';
+import React, { useState } from 'react';
 import AdminFormLayout from "@/components/admin/AdminFormLayout";
 import ImageUpload from "@/components/admin/ImageUpload";
-import { TArticle } from "@/types";
-import blogRoutes from '@/routes/admin/blogs';
 import { toUrl } from '@/lib/utils';
+import blogRoutes from '@/routes/admin/blogs';
+import type { TArticle } from "@/types";
 
 interface FormProps {
     blog?: TArticle;
@@ -28,6 +28,7 @@ export default function BlogForm({ blog }: FormProps) {
 
     const handleSubmit = (e: React.FormEvent) => {
         e.preventDefault();
+
         if (isEditing) {
             put(toUrl(blogRoutes.update(blog.id)));
         } else {

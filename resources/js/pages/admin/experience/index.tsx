@@ -1,5 +1,5 @@
-import React, { useState, useMemo } from 'react';
 import { Head, Link, router } from '@inertiajs/react';
+import { motion, AnimatePresence } from "framer-motion";
 import { 
   Plus, 
   Pencil, 
@@ -9,13 +9,13 @@ import {
   Building2,
   Calendar
 } from "lucide-react";
-import { motion, AnimatePresence } from "framer-motion";
-import AppLayout from '@/layouts/app-layout';
+import React, { useState, useMemo } from 'react';
 import ConfirmationModal from "@/components/admin/ConfirmationModal";
-import { TExperience } from "@/types";
-import experienceRoutes from '@/routes/admin/experience';
-import { toUrl, cn } from '@/lib/utils';
 import { Checkbox } from '@/components/ui/checkbox';
+import AppLayout from '@/layouts/app-layout';
+import { toUrl, cn } from '@/lib/utils';
+import experienceRoutes from '@/routes/admin/experience';
+import type { TExperience } from "@/types";
 
 const containerVariants = {
   hidden: { opacity: 0 },
@@ -55,6 +55,7 @@ export default function Index({ experiences }: IndexProps) {
     if (typeof field === 'object' && field !== null && !Array.isArray(field)) {
       return field['id'] || field['en'] || '';
     }
+
     return field || '';
   };
 
@@ -89,7 +90,10 @@ export default function Index({ experiences }: IndexProps) {
         },
       });
     } else {
-      if (!experienceToDelete) return;
+      if (!experienceToDelete) {
+return;
+}
+
       router.delete(toUrl(experienceRoutes.destroy(experienceToDelete)), {
           onSuccess: () => {
               setIsDeleteModalOpen(false);
@@ -175,6 +179,7 @@ export default function Index({ experiences }: IndexProps) {
           <AnimatePresence mode="popLayout">
             {filteredExperiences.map((exp) => {
               const isSelected = selectedIds.includes(exp.id!);
+
               return (
                 <motion.div 
                   key={exp.id} 

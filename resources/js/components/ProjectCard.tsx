@@ -1,9 +1,9 @@
 
 import { motion } from "framer-motion";
-import Image from "@/components/Image";
 import { ExternalLink, Play } from "lucide-react";
-import { TProject } from "@/types";
 import { useTranslation } from "react-i18next";
+import Image from "@/components/Image";
+import type { TProject } from "@/types";
 
 const ProjectCard = ({ project }: { project: TProject }) => {
   const { i18n } = useTranslation();
@@ -11,8 +11,10 @@ const ProjectCard = ({ project }: { project: TProject }) => {
   const getLocalized = (field: any) => {
     if (typeof field === 'object' && field !== null) {
       const currentLang = i18n.language?.startsWith('id') ? 'id' : 'en';
+
       return field[currentLang] || field['id'] || '';
     }
+
     return field || '';
   };
 

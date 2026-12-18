@@ -1,8 +1,8 @@
-import React, { useState, useEffect } from 'react';
-import { Terminal as TerminalIcon, X, Maximize2, Minimize2 } from 'lucide-react';
 import { motion, AnimatePresence } from 'framer-motion';
+import { Terminal as TerminalIcon, X, Maximize2, Minimize2 } from 'lucide-react';
+import React, { useState, useEffect } from 'react';
+import type { TProject, TTechnology, TExperience, TCertificate } from "@/types";
 import Terminal from './Terminal';
-import { TProject, TTechnology, TExperience, TCertificate } from "@/types";
 
 interface FloatingTerminalProps {
     data?: {
@@ -38,6 +38,7 @@ const FloatingTerminal: React.FC<FloatingTerminalProps> = ({ data: initialData }
             }
         };
         window.addEventListener('keydown', handleKeyDown);
+
         return () => window.removeEventListener('keydown', handleKeyDown);
     }, [isOpen]);
 

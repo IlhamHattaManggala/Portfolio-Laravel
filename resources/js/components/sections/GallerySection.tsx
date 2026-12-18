@@ -1,11 +1,11 @@
 
-import { useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
-import Image from "@/components/Image";
-import Pagination from "../Pagination";
-import { TCertificate } from "@/types";
 import { X, Award, Eye } from "lucide-react";
+import { useState } from "react";
 import { useTranslation } from "react-i18next";
+import Image from "@/components/Image";
+import type { TCertificate } from "@/types";
+import Pagination from "../Pagination";
 
 interface GallerySectionProps {
   certificates: TCertificate[];
@@ -20,8 +20,10 @@ const GallerySection = ({ certificates: initialCertificates }: GallerySectionPro
   const getLocalized = (field: any) => {
     if (typeof field === 'object' && field !== null && !Array.isArray(field)) {
       const currentLang = i18n.language?.startsWith('id') ? 'id' : 'en';
+
       return field[currentLang] || field['id'] || '';
     }
+
     return field || '';
   };
   

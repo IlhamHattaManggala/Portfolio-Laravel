@@ -1,5 +1,5 @@
-import React, { useState, useMemo } from 'react';
 import { Head, Link, router } from '@inertiajs/react';
+import { motion, AnimatePresence } from "framer-motion";
 import { 
   Plus, 
   Pencil, 
@@ -7,19 +7,17 @@ import {
   ExternalLink, 
   Search,
   Filter,
-  Briefcase,
-  CheckSquare,
-  Square
+  Briefcase
 } from "lucide-react";
-import { motion, AnimatePresence } from "framer-motion";
-import AppLayout from '@/layouts/app-layout';
+import React, { useState, useMemo } from 'react';
 import ConfirmationModal from "@/components/admin/ConfirmationModal";
-import Pagination from "@/components/Pagination";
 import Image from "@/components/Image";
-import { TProject } from "@/types";
-import projectRoutes from '@/routes/admin/projects';
-import { toUrl, cn } from '@/lib/utils';
+import Pagination from "@/components/Pagination";
 import { Checkbox } from '@/components/ui/checkbox';
+import AppLayout from '@/layouts/app-layout';
+import { toUrl, cn } from '@/lib/utils';
+import projectRoutes from '@/routes/admin/projects';
+import type { TProject } from "@/types";
 
 const containerVariants = {
   hidden: { opacity: 0 },
@@ -65,6 +63,7 @@ export default function Index({ projects }: IndexProps) {
     if (typeof field === 'object' && field !== null) {
       return field['id'] || field['en'] || '';
     }
+
     return field || '';
   };
 
@@ -107,7 +106,10 @@ export default function Index({ projects }: IndexProps) {
         },
       });
     } else {
-      if (!projectToDelete) return;
+      if (!projectToDelete) {
+return;
+}
+
       router.delete(toUrl(projectRoutes.destroy(projectToDelete)), {
           onSuccess: () => {
               setIsDeleteModalOpen(false);
@@ -213,6 +215,7 @@ export default function Index({ projects }: IndexProps) {
                   {filteredProjects.map((project) => {
                     const libs = project.library || [];
                     const isSelected = selectedIds.includes(project.id!);
+
                     return (
                       <motion.tr 
                         key={project.id} 

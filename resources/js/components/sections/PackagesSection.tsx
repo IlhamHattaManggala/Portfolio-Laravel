@@ -1,9 +1,9 @@
-import { useState } from "react";
-import { motion, AnimatePresence } from "framer-motion";
 import { Link } from "@inertiajs/react";
+import { motion, AnimatePresence } from "framer-motion";
 import { Package, ExternalLink, Github, Download, Star, Check, Copy, Terminal, BookOpen } from "lucide-react";
+import { useState } from "react";
 import { useTranslation } from "react-i18next";
-import { TPackage } from "@/types";
+import type { TPackage } from "@/types";
 import Pagination from "../Pagination";
 
 interface PackagesSectionProps {
@@ -41,8 +41,15 @@ const PackagesSection = ({ packages = defaultPackages }: PackagesSectionProps) =
 
   const filteredPackages = displayPackages.filter((pkg) => {
     const isNpm = pkg.type === 'npm' || pkg.name.startsWith('@');
-    if (activeFilter === 'composer') return !isNpm;
-    if (activeFilter === 'npm') return isNpm;
+
+    if (activeFilter === 'composer') {
+return !isNpm;
+}
+
+    if (activeFilter === 'npm') {
+return isNpm;
+}
+
     return true;
   });
 

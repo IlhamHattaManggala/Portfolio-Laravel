@@ -1,6 +1,6 @@
-import React, { useState, useEffect, useRef } from 'react';
-import { TProject, TTechnology, TExperience, TCertificate } from "@/types";
 import { motion, AnimatePresence } from "framer-motion";
+import React, { useState, useEffect, useRef } from 'react';
+import type { TProject, TTechnology, TExperience, TCertificate } from "@/types";
 
 interface TerminalProps {
     data?: {
@@ -87,9 +87,14 @@ const Terminal: React.FC<TerminalProps> = ({ data, className }) => {
             output = <div className="text-red-400">Error: System data not loaded. Please try again later.</div>;
             setHistory(prev => {
                 const newHistory = [...prev];
-                if (newHistory.length > 0) newHistory[newHistory.length - 1].output = output;
+
+                if (newHistory.length > 0) {
+newHistory[newHistory.length - 1].output = output;
+}
+
                 return newHistory;
             });
+
             return;
         }
 
@@ -202,13 +207,16 @@ const Terminal: React.FC<TerminalProps> = ({ data, className }) => {
                                 if (typeof field === 'object' && field !== null && !Array.isArray(field)) {
                                     return field['id'] || field['en'] || '';
                                 }
+
                                 return typeof field === 'string' ? field : '';
                             };
                             const getLocalizedArray = (field: any): string[] => {
                                 if (typeof field === 'object' && field !== null && !Array.isArray(field)) {
                                     const res = field['id'] || field['en'];
+
                                     return Array.isArray(res) ? res : [];
                                 }
+
                                 return Array.isArray(field) ? field : [];
                             };
 
@@ -319,6 +327,7 @@ const Terminal: React.FC<TerminalProps> = ({ data, className }) => {
                 break;
             case 'clear':
                 setHistory([]);
+
                 return;
             case 'whoami':
                 output = (
@@ -346,15 +355,18 @@ const Terminal: React.FC<TerminalProps> = ({ data, className }) => {
         // Update last history item with output
         setHistory(prev => {
             const newHistory = [...prev];
+
             if (newHistory.length > 0) {
                 newHistory[newHistory.length - 1].output = output;
             }
+
             return newHistory;
         });
     };
 
     const handleSubmit = (e: React.FormEvent) => {
         e.preventDefault();
+
         if (input.trim()) {
             handleCommand(input);
             setInput('');

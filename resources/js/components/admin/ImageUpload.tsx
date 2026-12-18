@@ -1,6 +1,6 @@
 
-import { useState, useRef } from "react";
 import { Upload, X, Loader2, Image as ImageIcon } from "lucide-react";
+import { useState, useRef } from "react";
 import toast from "react-hot-toast";
 
 import Image from "@/components/Image";
@@ -18,13 +18,21 @@ export default function ImageUpload({ value, onChange, folder, label }: ImageUpl
 
   const handleUpload = async (e: React.ChangeEvent<HTMLInputElement>) => {
     const file = e.target.files?.[0];
-    if (!file) return;
+
+    if (!file) {
+return;
+}
 
     // Batasi ukuran file (misal 2MB)
     const maxSize = 2 * 1024 * 1024; // 2MB
+
     if (file.size > maxSize) {
       toast.error("Ukuran gambar terlalu besar. Maksimal 2MB.");
-      if (fileInputRef.current) fileInputRef.current.value = "";
+
+      if (fileInputRef.current) {
+fileInputRef.current.value = "";
+}
+
       return;
     }
 
@@ -43,6 +51,7 @@ export default function ImageUpload({ value, onChange, folder, label }: ImageUpl
         body: formData,
       });
       const data = await res.json();
+
       if (data.success) {
         onChange(data.path);
         toast.success("Gambar berhasil diunggah");
@@ -60,7 +69,10 @@ export default function ImageUpload({ value, onChange, folder, label }: ImageUpl
 
   const removeImage = () => {
     onChange("");
-    if (fileInputRef.current) fileInputRef.current.value = "";
+
+    if (fileInputRef.current) {
+fileInputRef.current.value = "";
+}
   };
 
   return (

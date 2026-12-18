@@ -1,5 +1,5 @@
-import React, { useState, useMemo, useEffect } from 'react';
 import { Head, Link, router } from '@inertiajs/react';
+import { motion, AnimatePresence } from "framer-motion";
 import { 
   Plus, 
   Pencil, 
@@ -10,18 +10,19 @@ import {
   Eye,
   Calendar
 } from "lucide-react";
-import { motion, AnimatePresence } from "framer-motion";
-import AppLayout from '@/layouts/app-layout';
+import React, { useState, useEffect } from 'react';
 import ConfirmationModal from "@/components/admin/ConfirmationModal";
 import Image from "@/components/Image";
-import { TArticle } from "@/types";
+import Pagination from '@/components/Pagination';
+import { Checkbox } from '@/components/ui/checkbox';
+import AppLayout from '@/layouts/app-layout';
+import { toUrl, cn } from '@/lib/utils';
 import blogAdminRoutes from '@/routes/admin/blogs';
 import { show as blogShowRoute } from '@/routes/blog';
-import { toUrl, cn } from '@/lib/utils';
-import { Checkbox } from '@/components/ui/checkbox';
-import { PaginatedData } from '@/types';
-import Pagination from '@/components/Pagination';
+import type { PaginatedData } from '@/types';
+import type { TArticle } from "@/types";
 
+// eslint-disable-next-line @typescript-eslint/no-unused-vars
 const containerVariants = {
   hidden: { opacity: 0 },
   visible: {
@@ -64,12 +65,16 @@ export default function Index({ blogs, filters }: IndexProps) {
     if (typeof field === 'object' && field !== null && !Array.isArray(field)) {
       return field['id'] || field['en'] || '';
     }
+
     return field || '';
   };
 
   useEffect(() => {
+     
     if (isFirstRender) {
+        // eslint-disable-next-line react-hooks/set-state-in-effect
         setIsFirstRender(false);
+
         return;
     }
 
@@ -108,7 +113,10 @@ export default function Index({ blogs, filters }: IndexProps) {
         },
       });
     } else {
-      if (!blogToDelete) return;
+      if (!blogToDelete) {
+return;
+}
+
       router.delete(toUrl(blogAdminRoutes.destroy(blogToDelete)), {
           onSuccess: () => {
               setIsDeleteModalOpen(false);
@@ -193,6 +201,7 @@ export default function Index({ blogs, filters }: IndexProps) {
           <AnimatePresence mode="popLayout">
             {blogs.data.map((blog) => {
               const isSelected = selectedIds.includes(blog.id!);
+
               return (
                 <motion.div 
                   key={blog.id} 

@@ -1,5 +1,5 @@
-import { useState, useEffect, useMemo } from "react";
 import { motion, AnimatePresence } from "framer-motion";
+import { useState, useEffect, useMemo } from "react";
 
 // Global variable in the module scope to track if the preloader has run during the current page lifespan.
 // Full browser refreshes (F5) will reset this variable to false, while internal Inertia navigations will preserve it as true.
@@ -20,7 +20,9 @@ const Preloader = () => {
   ], []);
 
   useEffect(() => {
-    if (!loading) return;
+    if (!loading) {
+return;
+}
 
     let currentLog = 0;
     

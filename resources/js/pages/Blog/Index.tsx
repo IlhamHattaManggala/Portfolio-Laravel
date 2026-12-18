@@ -1,12 +1,12 @@
-import React from 'react';
 import { Head, Link, router } from '@inertiajs/react';
+import { motion } from "framer-motion";
 import { BookOpen, Clock, Eye, ArrowRight, Search, ChevronLeft, ChevronRight } from "lucide-react";
-import Navbar from "@/components/Navbar";
+import React from 'react';
+import { useTranslation } from "react-i18next";
 import Footer from "@/components/Footer";
 import Image from "@/components/Image";
-import { motion } from "framer-motion";
-import { TArticle } from "@/types";
-import { useTranslation } from "react-i18next";
+import Navbar from "@/components/Navbar";
+import type { TArticle } from "@/types";
 
 interface BlogsData {
     data: TArticle[];
@@ -30,8 +30,10 @@ export default function Index({ blogs, filters }: BlogIndexProps) {
     const getLocalized = (field: any) => {
         if (typeof field === 'object' && field !== null && !Array.isArray(field)) {
             const currentLang = i18n.language?.startsWith('id') ? 'id' : 'en';
+
             return field[currentLang] || field['id'] || '';
         }
+
         return field || '';
     };
 
@@ -55,6 +57,7 @@ export default function Index({ blogs, filters }: BlogIndexProps) {
     // Sinkronisasi state local dengan props dari server (untuk tombol back/forward)
     React.useEffect(() => {
         if (filters.search !== undefined && filters.search !== search) {
+            // eslint-disable-next-line react-hooks/set-state-in-effect
             setSearch(filters.search || '');
         }
     }, [filters.search]);
@@ -219,6 +222,7 @@ export default function Index({ blogs, filters }: BlogIndexProps) {
                                         </Link>
                                     );
                                 }
+
                                 if (link.label.includes('Next')) {
                                     return (
                                         <Link
@@ -230,6 +234,7 @@ export default function Index({ blogs, filters }: BlogIndexProps) {
                                         </Link>
                                     );
                                 }
+
                                 return (
                                     <Link
                                         key={i}

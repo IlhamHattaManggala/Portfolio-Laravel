@@ -1,5 +1,5 @@
-import React, { useState, useRef } from 'react';
 import { Head, useForm } from '@inertiajs/react';
+import { motion } from "framer-motion";
 import { 
   Save,
   Globe,
@@ -16,14 +16,14 @@ import {
   User,
   Tag
 } from "lucide-react";
+import React, { useState, useRef } from 'react';
 import { 
   FaGithub, 
   FaLinkedin, 
   FaInstagram 
 } from "react-icons/fa";
-import { motion } from "framer-motion";
-import AppLayout from '@/layouts/app-layout';
 import { toast } from 'sonner';
+import AppLayout from '@/layouts/app-layout';
 
 interface IndexProps {
     settings: Record<string, string>;
@@ -35,7 +35,7 @@ export default function Index({ settings }: IndexProps) {
   const fileInputRef = useRef<HTMLInputElement>(null);
   const ogInputRef = useRef<HTMLInputElement>(null);
   
-  const { data, setData, post, processing, errors } = useForm({
+  const { data, setData, post, processing } = useForm({
     updates: [
       { key: "contact_email", value: settings['contact_email'] || "" },
       { key: "contact_phone", value: settings['contact_phone'] || "" },
@@ -62,21 +62,27 @@ export default function Index({ settings }: IndexProps) {
 
   const handleFileUpload = async (e: React.ChangeEvent<HTMLInputElement>) => {
     const file = e.target.files?.[0];
-    if (!file) return;
+
+    if (!file) {
+return;
+}
 
     if (file.type !== "application/pdf") {
       toast.warning('Format Salah', {
           description: 'Hanya file PDF yang diperbolehkan.'
       });
+
       return;
     }
 
     // Batasi ukuran file (5MB)
     const maxSize = 5 * 1024 * 1024; // 5MB
+
     if (file.size > maxSize) {
       toast.warning('File Terlalu Besar', {
           description: 'Ukuran file PDF maksimal adalah 5MB.'
       });
+
       return;
     }
 
@@ -94,6 +100,7 @@ export default function Index({ settings }: IndexProps) {
         }
       });
       const result = await response.json();
+
       if (result.success) {
         updateValue("resume_path", result.path);
         toast.success('Berhasil!', {
@@ -112,20 +119,26 @@ export default function Index({ settings }: IndexProps) {
 
   const handleOgImageUpload = async (e: React.ChangeEvent<HTMLInputElement>) => {
     const file = e.target.files?.[0];
-    if (!file) return;
+
+    if (!file) {
+return;
+}
 
     if (!file.type.startsWith("image/")) {
       toast.warning('Format Salah', {
           description: 'Hanya file gambar (JPG, PNG, WEBP, GIF) yang diperbolehkan.'
       });
+
       return;
     }
 
     const maxSize = 3 * 1024 * 1024; // 3MB
+
     if (file.size > maxSize) {
       toast.warning('File Terlalu Besar', {
           description: 'Ukuran file gambar maksimal adalah 3MB.'
       });
+
       return;
     }
 
@@ -143,6 +156,7 @@ export default function Index({ settings }: IndexProps) {
         }
       });
       const result = await response.json();
+
       if (result.success) {
         updateValue("og_image", result.path);
         toast.success('Berhasil!', {

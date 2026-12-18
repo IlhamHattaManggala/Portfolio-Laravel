@@ -14,12 +14,19 @@ createServer((page) =>
         page,
         render: ReactDOMServer.renderToString,
         title: (title) => {
-            if (!title) return appName;
-            if (title.includes(appName)) return title;
+            if (!title) {
+return appName;
+}
+
+            if (title.includes(appName)) {
+return title;
+}
+
             return `${title} - ${appName}`;
         },
         resolve: (name) => {
             const pages = import.meta.glob<{ default: React.ComponentType<any> }>('./pages/**/*.tsx', { eager: true });
+
             return pages[`./pages/${name}.tsx`];
         },
         setup: ({ App, props }) => (

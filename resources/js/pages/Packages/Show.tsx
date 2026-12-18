@@ -1,12 +1,12 @@
-import { useState } from 'react';
 import { Head, Link } from '@inertiajs/react';
+import { ArrowLeft, Package, ExternalLink, Github, Download, Star, Copy, Check, Terminal, ShieldCheck } from "lucide-react";
+import { useState } from 'react';
+import { useTranslation } from "react-i18next";
 import ReactMarkdown from "react-markdown";
 import remarkGfm from "remark-gfm";
-import { ArrowLeft, Package, ExternalLink, Github, Download, Star, Copy, Check, Terminal, ShieldCheck } from "lucide-react";
-import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
-import { TPackage } from "@/types";
-import { useTranslation } from "react-i18next";
+import Navbar from "@/components/Navbar";
+import type { TPackage } from "@/types";
 
 interface PackageShowProps {
   package: TPackage & { readme?: string; readme_id?: string };
@@ -235,6 +235,7 @@ export default function Show({ package: pkg, resumePath }: PackageShowProps) {
                     ),
                     code: ({ className, children, ...props }: any) => {
                       const isLanguage = className && className.includes('language-');
+
                       if (isLanguage) {
                         return (
                           <code className={`${className} font-mono text-sm`} {...props}>
@@ -242,6 +243,7 @@ export default function Show({ package: pkg, resumePath }: PackageShowProps) {
                           </code>
                         );
                       }
+
                       return (
                         <code className="bg-white/10 px-1.5 py-0.5 rounded text-sm text-primary font-mono border border-white/10 font-semibold inline-block my-0.5" {...props}>
                           {children}

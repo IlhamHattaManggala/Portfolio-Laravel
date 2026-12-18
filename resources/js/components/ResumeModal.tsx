@@ -1,6 +1,6 @@
-import React, { useEffect } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { X, Download, ExternalLink, FileText } from "lucide-react";
+import React, { useEffect } from "react";
 import { useTranslation } from "react-i18next";
 
 interface ResumeModalProps {
@@ -30,7 +30,9 @@ const ResumeModal: React.FC<ResumeModalProps> = ({ isOpen, onClose, resumePath }
     };
   }, [isOpen, onClose]);
 
-  if (!isOpen) return null;
+  if (!isOpen) {
+return null;
+}
 
   return (
     <AnimatePresence>

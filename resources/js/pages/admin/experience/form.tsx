@@ -1,10 +1,10 @@
-import React, { useState } from 'react';
 import { Head, useForm } from '@inertiajs/react';
+import React, { useState } from 'react';
 import AdminFormLayout from "@/components/admin/AdminFormLayout";
 import ImageUpload from "@/components/admin/ImageUpload";
-import { TExperience } from "@/types";
-import experienceRoutes from '@/routes/admin/experience';
 import { toUrl } from '@/lib/utils';
+import experienceRoutes from '@/routes/admin/experience';
+import type { TExperience } from "@/types";
 
 interface FormProps {
     experience?: TExperience;
@@ -14,6 +14,7 @@ const parseMultilingualText = (val: string | { id: string; en: string } | undefi
     if (typeof val === 'object' && val !== null) {
         return { id: val.id || '', en: val.en || '' };
     }
+
     return { id: val || '', en: val || '' };
 };
 
@@ -21,9 +22,11 @@ const parseMultilingualPoints = (val: string[] | { id: string[]; en: string[] } 
     if (typeof val === 'object' && val !== null && !Array.isArray(val)) {
         return { id: val.id || [], en: val.en || [] };
     }
+
     if (Array.isArray(val)) {
         return { id: val, en: val };
     }
+
     return { id: [], en: [] };
 };
 
@@ -44,6 +47,7 @@ export default function ExperienceForm({ experience }: FormProps) {
 
     const handleSubmit = (e: React.FormEvent) => {
         e.preventDefault();
+
         if (isEditing) {
             put(toUrl(experienceRoutes.update(experience.id!)));
         } else {

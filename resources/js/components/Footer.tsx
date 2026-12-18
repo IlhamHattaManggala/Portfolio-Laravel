@@ -1,7 +1,7 @@
-import { toUrl } from '@/lib/utils';
+import { useTranslation } from "react-i18next";
 import { FaGithub, FaLinkedin, FaInstagram, FaTwitter } from "react-icons/fa";
 import Image from "@/components/Image";
-import { useTranslation } from "react-i18next";
+import { toUrl } from '@/lib/utils';
 
 interface FooterProps {
   githubUrl?: string;

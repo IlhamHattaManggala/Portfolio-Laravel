@@ -1,10 +1,10 @@
-import React from 'react';
 import { Head, useForm } from '@inertiajs/react';
+import React from 'react';
 import AdminFormLayout from "@/components/admin/AdminFormLayout";
 import ImageUpload from "@/components/admin/ImageUpload";
-import { TCertificate } from "@/types";
-import certificateRoutes from '@/routes/admin/certificates';
 import { toUrl } from '@/lib/utils';
+import certificateRoutes from '@/routes/admin/certificates';
+import type { TCertificate } from "@/types";
 
 interface FormProps {
     certificate?: TCertificate;
@@ -22,6 +22,7 @@ export default function CertificateForm({ certificate }: FormProps) {
 
     const handleSubmit = (e: React.FormEvent) => {
         e.preventDefault();
+
         if (isEditing) {
             put(toUrl(certificateRoutes.update(certificate.id!)));
         } else {

@@ -1,10 +1,10 @@
 
-import { FaGithub, FaLinkedin } from "react-icons/fa";
-import Terminal from "../Terminal";
 import { motion } from "framer-motion";
 import { Sparkles, ChevronRight } from "lucide-react";
-import Image from "@/components/Image";
 import { useTranslation } from "react-i18next";
+import { FaGithub, FaLinkedin } from "react-icons/fa";
+import Image from "@/components/Image";
+import Terminal from "../Terminal";
 
 interface HeroSectionProps {
   githubUrl?: string;

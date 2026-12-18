@@ -1,5 +1,5 @@
-import React from 'react';
 import { Head, Link } from '@inertiajs/react';
+import { motion } from "framer-motion";
 import { 
   Briefcase, 
   BookOpen, 
@@ -10,7 +10,7 @@ import {
   TrendingUp,
   Clock
 } from "lucide-react";
-import { motion } from "framer-motion";
+import React from 'react';
 import AppLayout from '@/layouts/app-layout';
 
 const containerVariants = {

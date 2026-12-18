@@ -1,5 +1,5 @@
-import React, { useState, useMemo } from 'react';
 import { Head, Link, router } from '@inertiajs/react';
+import { motion, AnimatePresence } from "framer-motion";
 import { 
   Plus, 
   Pencil, 
@@ -7,14 +7,13 @@ import {
   Search,
   Code2
 } from "lucide-react";
-import { motion, AnimatePresence } from "framer-motion";
-import AppLayout from '@/layouts/app-layout';
+import React, { useState, useMemo } from 'react';
 import ConfirmationModal from "@/components/admin/ConfirmationModal";
-import Image from "@/components/Image";
-import { TTechnology } from "@/types";
-import skillRoutes from '@/routes/admin/skills';
-import { toUrl, cn } from '@/lib/utils';
 import { Checkbox } from '@/components/ui/checkbox';
+import AppLayout from '@/layouts/app-layout';
+import { toUrl, cn } from '@/lib/utils';
+import skillRoutes from '@/routes/admin/skills';
+import type { TTechnology } from "@/types";
 
 const containerVariants = {
   hidden: { opacity: 0 },
@@ -80,7 +79,10 @@ export default function Index({ skills }: IndexProps) {
         },
       });
     } else {
-      if (!skillToDelete) return;
+      if (!skillToDelete) {
+return;
+}
+
       router.delete(toUrl(skillRoutes.destroy(skillToDelete)), {
           onSuccess: () => {
               setIsDeleteModalOpen(false);
@@ -166,6 +168,7 @@ export default function Index({ skills }: IndexProps) {
           <AnimatePresence mode="popLayout">
             {filteredSkills.map((skill) => {
               const isSelected = selectedIds.includes(skill.id!);
+
               return (
                 <motion.div 
                   key={skill.id} 

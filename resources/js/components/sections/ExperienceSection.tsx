@@ -1,9 +1,9 @@
 
 import { motion } from "framer-motion";
-import { TExperience } from "@/types";
-import Image from "@/components/Image";
 import { Briefcase } from "lucide-react";
 import { useTranslation } from "react-i18next";
+import Image from "@/components/Image";
+import type { TExperience } from "@/types";
 
 interface ExperienceSectionProps {
   experiences: TExperience[];
@@ -16,8 +16,10 @@ const ExperienceSection = ({ experiences: initialExperiences }: ExperienceSectio
   const getLocalized = (field: any) => {
     if (typeof field === 'object' && field !== null && !Array.isArray(field)) {
       const currentLang = i18n.language?.startsWith('id') ? 'id' : 'en';
+
       return field[currentLang] || field['id'] || '';
     }
+
     return field || '';
   };
   

@@ -1,7 +1,7 @@
 
+import { Link } from "@inertiajs/react";
 import { motion } from "framer-motion";
 import { ChevronLeft, Save, Loader2 } from "lucide-react";
-import { Link } from "@inertiajs/react";
 
 interface AdminFormLayoutProps {
   title: string;

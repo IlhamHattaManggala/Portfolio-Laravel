@@ -1,5 +1,6 @@
 import { Link, router } from '@inertiajs/react';
 import { LogOut, Settings } from 'lucide-react';
+import Swal from 'sweetalert2';
 import {
     DropdownMenuGroup,
     DropdownMenuItem,
@@ -11,7 +12,6 @@ import { useMobileNavigation } from '@/hooks/use-mobile-navigation';
 import { logout } from '@/routes';
 import { edit } from '@/routes/profile';
 import type { User } from '@/types';
-import Swal from 'sweetalert2';
 
 type Props = {
     user: User;

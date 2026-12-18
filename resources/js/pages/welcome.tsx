@@ -1,20 +1,20 @@
+import { Head } from '@inertiajs/react';
 import { useState } from "react";
-import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
-import HeroSection from "@/components/sections/HeroSection";
-import AboutSection from "@/components/sections/AboutSection";
-import ExperienceSection from "@/components/sections/ExperienceSection";
-import ProjectSection from "@/components/sections/ProjectSection";
-import GallerySection from "@/components/sections/GallerySection";
-import PackagesSection from "@/components/sections/PackagesSection";
-import GithubSection from "@/components/sections/GithubSection";
-import TestimonialsSection from "@/components/sections/TestimonialsSection";
-import BlogSection from "@/components/sections/BlogSection";
-import ContactSection from "@/components/sections/ContactSection";
+import Navbar from "@/components/Navbar";
 import Preloader from "@/components/Preloader";
 import ResumeModal from "@/components/ResumeModal";
-import { Head } from '@inertiajs/react';
-import { TProject, TTechnology, TExperience, TCertificate, TPackage, TTestimonial, TArticle, TGithubStats } from "@/types";
+import AboutSection from "@/components/sections/AboutSection";
+import BlogSection from "@/components/sections/BlogSection";
+import ContactSection from "@/components/sections/ContactSection";
+import ExperienceSection from "@/components/sections/ExperienceSection";
+import GallerySection from "@/components/sections/GallerySection";
+import GithubSection from "@/components/sections/GithubSection";
+import HeroSection from "@/components/sections/HeroSection";
+import PackagesSection from "@/components/sections/PackagesSection";
+import ProjectSection from "@/components/sections/ProjectSection";
+import TestimonialsSection from "@/components/sections/TestimonialsSection";
+import type { TProject, TTechnology, TExperience, TCertificate, TPackage, TTestimonial, TArticle, TGithubStats } from "@/types";
 
 interface WelcomeProps {
     data: {

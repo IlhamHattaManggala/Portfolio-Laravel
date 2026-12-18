@@ -1,9 +1,9 @@
-import React from 'react';
-import Navbar from "@/components/Navbar";
-import Footer from "@/components/Footer";
 import { Head } from '@inertiajs/react';
-import FloatingTerminal from "@/components/terminal/FloatingTerminal";
+import React from 'react';
 import { useTranslation } from "react-i18next";
+import Footer from "@/components/Footer";
+import Navbar from "@/components/Navbar";
+import FloatingTerminal from "@/components/terminal/FloatingTerminal";
 
 export default function FAQPage() {
   const { t } = useTranslation();

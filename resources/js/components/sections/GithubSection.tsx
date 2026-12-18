@@ -1,8 +1,8 @@
 import { motion } from "framer-motion";
-import { FaGithub } from "react-icons/fa";
 import { GitCommit, Star, ExternalLink, Code2, FolderGit2, Users } from "lucide-react";
 import { useTranslation } from "react-i18next";
-import { TGithubStats } from "@/types";
+import { FaGithub } from "react-icons/fa";
+import type { TGithubStats } from "@/types";
 
 interface GithubSectionProps {
   stats?: TGithubStats;

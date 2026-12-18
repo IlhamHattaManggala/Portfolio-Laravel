@@ -1,4 +1,3 @@
-import { toUrl } from '@/lib/utils';
 import { Link } from '@inertiajs/react';
 import { Fragment } from 'react';
 import {
@@ -9,6 +8,7 @@ import {
     BreadcrumbPage,
     BreadcrumbSeparator,
 } from '@/components/ui/breadcrumb';
+import { toUrl } from '@/lib/utils';
 import type { BreadcrumbItem as BreadcrumbItemType } from '@/types';
 
 export function Breadcrumbs({

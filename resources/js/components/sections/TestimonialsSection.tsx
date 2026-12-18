@@ -1,9 +1,9 @@
-import { useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
-import Image from "@/components/Image";
-import { TTestimonial } from "@/types";
 import { Quote, Star, Plus, X, CheckCircle2, AlertCircle, Send } from "lucide-react";
+import { useState } from "react";
 import { useTranslation } from "react-i18next";
+import Image from "@/components/Image";
+import type { TTestimonial } from "@/types";
 
 interface TestimonialsSectionProps {
   testimonials: TTestimonial[];
@@ -16,8 +16,10 @@ const TestimonialsSection = ({ testimonials: initialTestimonials }: Testimonials
     const getLocalized = (field: any) => {
       if (typeof field === 'object' && field !== null && !Array.isArray(field)) {
         const currentLang = i18n.language?.startsWith('id') ? 'id' : 'en';
+
         return field[currentLang] || field['id'] || '';
       }
+
       return field || '';
     };
     
@@ -41,6 +43,7 @@ const TestimonialsSection = ({ testimonials: initialTestimonials }: Testimonials
         formDataObj.append("company", formData.company);
         formDataObj.append("designation", formData.designation);
         formDataObj.append("testimonial", formData.testimonial);
+
         if (formData.image) {
             formDataObj.append("image", formData.image);
         }
