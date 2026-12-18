@@ -97,7 +97,8 @@ COPY --from=node-builder --chown=www-data:www-data /app/public/build /var/www/ht
 
 # Copy Inertia SSR bundle from node-builder
 COPY --from=node-builder --chown=www-data:www-data /app/bootstrap/ssr /var/www/html/bootstrap/ssr
-
+# Copy Node.js dependencies
+COPY --from=node-builder --chown=www-data:www-data /app/node_modules /var/www/html/node_modules
 # Copy Nginx & Supervisord configuration files
 COPY docker/nginx.conf /etc/nginx/http.d/default.conf
 COPY docker/supervisord.conf /etc/supervisor/conf.d/supervisord.conf
