@@ -39,15 +39,18 @@
         <link href="https://fonts.bunny.net/css?family=instrument-sans:400,500,600&display=swap" rel="stylesheet" />
 
         @php
-            $defaultSettings = \Illuminate\Support\Facades\Cache::remember('site_seo_settings', 60, function () {
+            $defaultSettings = \Illuminate\Support\Facades\Cache::remember('site_seo_settings_v2', 60, function () {
                 try {
                     return \App\Models\Setting::whereIn('key', [
                         'meta_title', 'meta_description', 'meta_keywords', 'meta_author', 'og_image'
-                    ])->pluck('value', 'key');
+                    ])->pluck('value', 'key')->toArray();
                 } catch (\Throwable $e) {
-                    return collect();
+                    return [];
                 }
             });
+            if (!is_array($defaultSettings)) {
+                $defaultSettings = [];
+            }
 
             $seoTitle = $seo['title'] ?? $defaultSettings['meta_title'] ?? config('app.name', 'Ilham Hatta Manggala | Portofolio & Personal Website');
             $seoDesc = $seo['description'] ?? $defaultSettings['meta_description'] ?? 'Portofolio profesional Ilham Hatta Manggala - Full Stack Web & Mobile Developer.';
