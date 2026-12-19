@@ -76,7 +76,7 @@ const BlogSection = ({ blogs: initialBlogs }: BlogSectionProps) => {
                     <span className="px-3 py-1 bg-black/10 dark:bg-white/10 backdrop-blur-md rounded-full text-xs font-semibold text-gray-900 dark:text-white">
                       Article
                     </span>
-                    <span className="flex items-center gap-1.5 text-xs text-gray-700 dark:text-gray-300 font-medium bg-black/5 dark:bg-black/40 backdrop-blur-md px-3 py-1 rounded-full border border-black/5 dark:border-white/10">
+                    <span suppressHydrationWarning className="flex items-center gap-1.5 text-xs text-gray-700 dark:text-gray-300 font-medium bg-black/5 dark:bg-black/40 backdrop-blur-md px-3 py-1 rounded-full border border-black/5 dark:border-white/10">
                       <Clock size={12} />
                       {new Date(blog.published_at).toLocaleDateString(i18n.language?.startsWith('id') ? 'id-ID' : 'en-US', {
                         year: 'numeric',

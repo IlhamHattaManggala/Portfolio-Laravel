@@ -109,7 +109,7 @@ return [];
                         <div className="flex flex-wrap items-center gap-6 text-sm text-slate-600 dark:text-gray-400">
                             <div className="flex items-center gap-2">
                                 <Calendar size={18} className="text-primary" />
-                                <span>{blog.published_at ? new Date(blog.published_at).toLocaleDateString(i18n.language?.startsWith('id') ? 'id-ID' : 'en-US', { day: 'numeric', month: 'long', year: 'numeric' }) : 'Draft'}</span>
+                                <span suppressHydrationWarning>{blog.published_at ? new Date(blog.published_at).toLocaleDateString(i18n.language?.startsWith('id') ? 'id-ID' : 'en-US', { day: 'numeric', month: 'long', year: 'numeric' }) : 'Draft'}</span>
                             </div>
                             <div className="flex items-center gap-2">
                                 <Clock size={18} className="text-primary" />

@@ -17,11 +17,28 @@ i18n
         translation: idTranslation,
       },
     },
+    lng: 'en',
     fallbackLng: 'en',
     supportedLngs: ['en', 'id'],
     interpolation: {
       escapeValue: false,
     },
   });
+
+export function syncClientLanguage() {
+  if (typeof window === 'undefined') {
+    return;
+  }
+
+  const stored = window.localStorage.getItem('i18nextLng');
+  const browserLang = window.navigator.language;
+  const target = stored?.startsWith('id') || (!stored && browserLang?.startsWith('id'))
+    ? 'id'
+    : 'en';
+
+  if (i18n.language !== target) {
+    void i18n.changeLanguage(target);
+  }
+}
 
 export default i18n;

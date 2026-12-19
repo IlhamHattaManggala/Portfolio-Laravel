@@ -17,6 +17,7 @@ services:
       - INERTIA_SSR_URL=http://portfolio-ssr:13714
     volumes:
       - portfolio-storage:/var/www/html/storage
+      - portfolio-assets:/var/www/html/public/assets
     networks:
       - proxy
       - database
@@ -49,6 +50,7 @@ services:
       - INERTIA_SSR_URL=http://portfolio-ssr:13714
     volumes:
       - portfolio-storage:/var/www/html/storage
+      - portfolio-assets:/var/www/html/public/assets
     networks:
       - database
     stop_grace_period: 30s
@@ -76,3 +78,4 @@ networks:
 
 volumes:
   portfolio-storage:
+  portfolio-assets:
