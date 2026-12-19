@@ -56,6 +56,7 @@ class BlogController extends Controller
             'meta_keywords.id' => 'nullable|string',
             'meta_keywords.en' => 'nullable|string',
             'is_published' => 'boolean',
+            'published_at' => 'nullable|date',
         ]);
 
         $validated['slug'] = Str::slug($validated['title']['en'] ?? $validated['title']['id']);
@@ -67,7 +68,7 @@ class BlogController extends Controller
             $validated['slug'] = $originalSlug . '-' . $count++;
         }
 
-        if ($validated['is_published']) {
+        if ($validated['is_published'] && empty($validated['published_at'])) {
             $validated['published_at'] = now();
         }
 
@@ -106,6 +107,7 @@ class BlogController extends Controller
             'meta_keywords.id' => 'nullable|string',
             'meta_keywords.en' => 'nullable|string',
             'is_published' => 'boolean',
+            'published_at' => 'nullable|date',
         ]);
 
         if ($blog->title !== $validated['title']) {
@@ -117,7 +119,7 @@ class BlogController extends Controller
             }
         }
 
-        if ($validated['is_published'] && !$blog->is_published) {
+        if ($validated['is_published'] && !$blog->is_published && empty($validated['published_at'])) {
             $validated['published_at'] = now();
         }
 

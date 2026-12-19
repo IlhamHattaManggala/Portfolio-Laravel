@@ -268,7 +268,7 @@ class PortfolioController extends Controller
 
     public function indexBlog(Request $request)
     {
-        $query = Blog::where('is_published', true)->orderBy('published_at', 'desc');
+        $query = Blog::published()->orderBy('published_at', 'desc');
 
         if ($request->has('search')) {
             $search = $request->input('search');
@@ -300,7 +300,7 @@ class PortfolioController extends Controller
 
     public function showBlog(Blog $blog)
     {
-        abort_unless($blog->is_published, 404);
+        abort_unless($blog->is_published && $blog->published_at && $blog->published_at->lte(now()), 404);
 
         $blog->increment('views');
 
@@ -346,18 +346,18 @@ class PortfolioController extends Controller
             ],
         ];
 
-        $relatedBlogs = Blog::where('is_published', true)
+        $relatedBlogs = Blog::published()
             ->where('id', '!=', $blog->id)
             ->orderBy('published_at', 'desc')
             ->limit(3)
             ->get(['id', 'title', 'slug', 'excerpt', 'featured_image', 'published_at']);
 
-        $prevBlog = Blog::where('is_published', true)
+        $prevBlog = Blog::published()
             ->where('published_at', '<', $blog->published_at ?? $blog->created_at)
             ->orderBy('published_at', 'desc')
             ->first(['id', 'title', 'slug']);
 
-        $nextBlog = Blog::where('is_published', true)
+        $nextBlog = Blog::published()
             ->where('published_at', '>', $blog->published_at ?? $blog->created_at)
             ->orderBy('published_at', 'asc')
             ->first(['id', 'title', 'slug']);
@@ -566,7 +566,7 @@ class PortfolioController extends Controller
     public function sitemap()
     {
         $content = Cache::remember('sitemap_xml', 3600, function () {
-            $blogs = Blog::where('is_published', true)->orderBy('published_at', 'desc')->get();
+            $blogs = Blog::published()->orderBy('published_at', 'desc')->get();
             $projects = Project::all();
             $packages = Cache::get('all_public_packages', []);
 

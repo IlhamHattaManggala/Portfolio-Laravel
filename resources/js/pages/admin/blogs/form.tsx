@@ -24,6 +24,7 @@ export default function BlogForm({ blog }: FormProps) {
         meta_description: typeof blog?.meta_description === 'object' && blog?.meta_description ? blog.meta_description : { id: blog?.meta_description || "", en: blog?.meta_description || "" },
         meta_keywords: typeof blog?.meta_keywords === 'object' && blog?.meta_keywords ? blog.meta_keywords : { id: blog?.meta_keywords || "", en: blog?.meta_keywords || "" },
         is_published: blog?.is_published ?? true,
+        published_at: blog?.published_at ? new Date(blog.published_at).toISOString().slice(0, 16) : '',
     });
 
     const handleSubmit = (e: React.FormEvent) => {
@@ -121,6 +122,22 @@ export default function BlogForm({ blog }: FormProps) {
                         className="w-5 h-5 rounded border-gray-300 text-blue-600 focus:ring-blue-500"
                     />
                     <label htmlFor="is_published" className="text-sm font-bold text-gray-700 dark:text-gray-300">Publikasikan Sekarang</label>
+                </div>
+
+                <div>
+                    <label htmlFor="published_at" className="block text-sm font-bold text-gray-700 dark:text-gray-300 mb-2">
+                        Jadwal Publikasi (Opsional)
+                    </label>
+                    <input
+                        type="datetime-local"
+                        id="published_at"
+                        value={data.published_at}
+                        onChange={(e) => setData('published_at', e.target.value)}
+                        className="w-full px-4 py-2.5 rounded-xl border border-black/10 dark:border-white/10 bg-white dark:bg-[#0a0a0a] text-sm text-gray-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-primary/50"
+                    />
+                    <p className="mt-1 text-xs text-gray-500 dark:text-gray-400">
+                        Kosongkan untuk langsung terbit saat ini, atau pilih tanggal &amp; jam masa depan untuk menjadwalkan artikel.
+                    </p>
                 </div>
 
                 <div className="pt-6 border-t border-gray-100 dark:border-gray-800">
