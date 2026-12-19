@@ -179,6 +179,15 @@ return [];
                                 blockquote: ({ ...props }) => <blockquote className="border-l-4 border-primary bg-slate-100 dark:bg-white/5 px-5 py-4 rounded-r-2xl italic my-6 text-slate-700 dark:text-gray-300 text-lg" {...props} />,
                                 a: ({ ...props }) => <a className="text-primary hover:underline hover:text-secondary font-semibold transition-colors duration-200" {...props} />,
                                 hr: ({ ...props }) => <hr className="border-black/10 dark:border-white/10 my-10" {...props} />,
+                                table: ({ ...props }) => (
+                                    <div className="my-8 overflow-x-auto rounded-2xl border border-black/10 dark:border-white/10">
+                                        <table className="w-full text-left border-collapse text-sm md:text-base" {...props} />
+                                    </div>
+                                ),
+                                thead: ({ ...props }) => <thead className="bg-slate-100 dark:bg-white/5 text-slate-900 dark:text-white" {...props} />,
+                                tr: ({ ...props }) => <tr className="border-b border-black/10 dark:border-white/10 last:border-b-0" {...props} />,
+                                th: ({ ...props }) => <th className="px-4 py-3 font-semibold" {...props} />,
+                                td: ({ ...props }) => <td className="px-4 py-3 text-slate-700 dark:text-gray-300" {...props} />,
                             }}
                         >
                             {contentLocalized || ''}
