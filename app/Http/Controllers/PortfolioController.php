@@ -300,9 +300,15 @@ class PortfolioController extends Controller
 
     public function showBlog(Blog $blog)
     {
-        abort_unless($blog->is_published && $blog->published_at && $blog->published_at->lte(now()), 404);
+        $isPublished = $blog->is_published && $blog->published_at && $blog->published_at->lte(now());
 
-        $blog->increment('views');
+        if (! $isPublished && ! auth()->check()) {
+            abort(404);
+        }
+
+        if ($isPublished) {
+            $blog->increment('views');
+        }
 
         $title = is_array($blog->title) ? ($blog->title['id'] ?? $blog->title['en'] ?? reset($blog->title)) : $blog->title;
         $excerpt = is_array($blog->excerpt) ? ($blog->excerpt['id'] ?? $blog->excerpt['en'] ?? reset($blog->excerpt)) : $blog->excerpt;
